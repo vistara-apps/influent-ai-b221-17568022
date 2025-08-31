@@ -1,0 +1,80 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --bg: 210 30% 95%;
+    --accent: 170 70% 50%;
+    --primary: 210 40% 35%;
+    --surface: 210 30% 100%;
+    --text: 210 40% 15%;
+    --muted: 210 20% 60%;
+    --border: 210 20% 85%;
+  }
+  
+  body {
+    @apply bg-bg text-text font-sans;
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply bg-primary hover:bg-primary/90 text-white px-lg py-sm rounded-md transition-all duration-200 font-medium shadow-card hover:shadow-lg;
+  }
+  
+  .btn-accent {
+    @apply bg-accent hover:bg-accent/90 text-white px-lg py-sm rounded-md transition-all duration-200 font-medium shadow-card hover:shadow-glow;
+  }
+  
+  .btn-ghost {
+    @apply bg-transparent hover:bg-surface border border-border text-primary px-lg py-sm rounded-md transition-all duration-200;
+  }
+  
+  .card {
+    @apply bg-surface border border-border rounded-lg p-lg shadow-card hover:shadow-lg transition-all duration-200;
+  }
+  
+  .input-field {
+    @apply bg-surface border border-border rounded-md px-md py-sm text-text placeholder:text-muted focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/20 transition-all duration-200;
+  }
+  
+  .container-fluid {
+    @apply max-w-5xl mx-auto px-4;
+  }
+  
+  .text-display {
+    @apply text-3xl font-bold leading-tight;
+  }
+  
+  .text-body {
+    @apply text-base leading-6 font-normal;
+  }
+  
+  .text-small {
+    @apply text-sm leading-5 font-normal;
+  }
+  
+  .grid-8 {
+    @apply grid grid-cols-8 gap-gutter;
+  }
+  
+  .grid-fluid {
+    @apply grid grid-cols-fluid gap-gutter;
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideUp {
+  from { transform: translateY(10px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+.animate-stagger-1 { animation-delay: 100ms; }
+.animate-stagger-2 { animation-delay: 200ms; }
+.animate-stagger-3 { animation-delay: 300ms; }
