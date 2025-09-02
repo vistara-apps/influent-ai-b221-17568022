@@ -1,72 +1,91 @@
 'use client';
 
-import { ConnectWallet, Wallet } from '@coinbase/onchainkit/wallet';
-import { Identity } from '@coinbase/onchainkit/identity';
-import { Sparkles } from 'lucide-react';
+import { useState } from 'react';
+import { Menu, X } from 'lucide-react';
+import { WalletConnectButton } from './WalletConnectButton';
 
 interface HeaderProps {
-  activeTab: string;
+  activeTab: 'home' | 'create' | 'match' | 'dashboard';
   onTabChange: (tab: 'home' | 'create' | 'match' | 'dashboard') => void;
 }
 
 export function Header({ activeTab, onTabChange }: HeaderProps) {
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  
+  const tabs = [
+    { id: 'home', label: 'Home' },
+    { id: 'create', label: 'Create Campaign' },
+    { id: 'match', label: 'Find Influencers' },
+    { id: 'dashboard', label: 'Dashboard' },
+  ];
+  
   return (
-    <header className="border-b border-white/10 backdrop-blur-xl bg-black/50 sticky top-0 z-50">
+    <header className="border-b border-white/10 backdrop-blur-md bg-black/50 sticky top-0 z-10">
       <div className="container mx-auto px-6 py-4">
         <div className="flex items-center justify-between">
-          <div className="flex items-center space-x-8">
-            <div className="flex items-center space-x-2">
-              <div className="w-8 h-8 bg-gradient-to-r from-brand-blue to-brand-purple rounded-lg flex items-center justify-center">
-                <Sparkles className="w-5 h-5 text-white" />
-              </div>
-              <span className="text-xl font-bold">InfluencerAI</span>
+          <div className="flex items-center">
+            <div className="text-2xl font-bold bg-gradient-to-r from-brand-blue to-brand-purple bg-clip-text text-transparent">
+              InfluencerAI
             </div>
             
-            <nav className="hidden md:flex items-center space-x-6">
-              <button
-                onClick={() => onTabChange('home')}
-                className={`px-3 py-2 rounded-lg transition-colors ${
-                  activeTab === 'home' ? 'bg-white/10 text-white' : 'text-gray-400 hover:text-white'
-                }`}
-              >
-                Home
-              </button>
-              <button
-                onClick={() => onTabChange('create')}
-                className={`px-3 py-2 rounded-lg transition-colors ${
-                  activeTab === 'create' ? 'bg-white/10 text-white' : 'text-gray-400 hover:text-white'
-                }`}
-              >
-                Create Campaign
-              </button>
-              <button
-                onClick={() => onTabChange('match')}
-                className={`px-3 py-2 rounded-lg transition-colors ${
-                  activeTab === 'match' ? 'bg-white/10 text-white' : 'text-gray-400 hover:text-white'
-                }`}
-              >
-                Find Influencers
-              </button>
-              <button
-                onClick={() => onTabChange('dashboard')}
-                className={`px-3 py-2 rounded-lg transition-colors ${
-                  activeTab === 'dashboard' ? 'bg-white/10 text-white' : 'text-gray-400 hover:text-white'
-                }`}
-              >
-                Dashboard
-              </button>
+            <nav className="hidden md:flex ml-12 space-x-1">
+              {tabs.map(tab => (
+                <button
+                  key={tab.id}
+                  onClick={() => onTabChange(tab.id as any)}
+                  className={`px-4 py-2 rounded-lg transition-colors ${
+                    activeTab === tab.id
+                      ? 'bg-white/10 text-white'
+                      : 'text-gray-400 hover:text-white hover:bg-white/5'
+                  }`}
+                >
+                  {tab.label}
+                </button>
+              ))}
             </nav>
           </div>
           
-          <div className="flex items-center space-x-4">
-            <Wallet>
-              <ConnectWallet className="bg-gradient-to-r from-brand-blue to-brand-purple hover:shadow-lg hover:shadow-brand-blue/25">
-                <Identity />
-              </ConnectWallet>
-            </Wallet>
+          <div className="hidden md:flex items-center space-x-4">
+            <WalletConnectButton />
           </div>
+          
+          <button
+            className="md:hidden text-gray-400 hover:text-white"
+            onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+          >
+            {isMobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
+          </button>
         </div>
+        
+        {/* Mobile menu */}
+        {isMobileMenuOpen && (
+          <div className="md:hidden mt-4 pb-4">
+            <nav className="flex flex-col space-y-2">
+              {tabs.map(tab => (
+                <button
+                  key={tab.id}
+                  onClick={() => {
+                    onTabChange(tab.id as any);
+                    setIsMobileMenuOpen(false);
+                  }}
+                  className={`px-4 py-3 rounded-lg transition-colors ${
+                    activeTab === tab.id
+                      ? 'bg-white/10 text-white'
+                      : 'text-gray-400 hover:text-white hover:bg-white/5'
+                  }`}
+                >
+                  {tab.label}
+                </button>
+              ))}
+            </nav>
+            
+            <div className="mt-4 pt-4 border-t border-white/10">
+              <WalletConnectButton />
+            </div>
+          </div>
+        )}
       </div>
     </header>
   );
 }
+
