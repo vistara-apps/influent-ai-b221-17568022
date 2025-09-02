@@ -10,14 +10,14 @@
     "subtitle": "Built with Zara",
     "description": "Influent AI is a Base Mini App built with Zara.",
     "iconUrl": "https://0co.to/images/zara-2.png",
-    "homeUrl": "https://1410686f-414d-4a95-9984-18eb8259ad4d.deployments.vistara.dev",
-    "splashImageUrl": "https://dummyimage.com/200x200/0a0b0d/ffffff.png&text=Splash",
+    "homeUrl": "https://b2219e5e8ec947a5b893cd0012b76be0-ox6v-kh3gzvtfs-vistara.vercel.app",
+    "splashImageUrl": "https://b2219e5e8ec947a5b893cd0012b76be0-ox6v-kh3gzvtfs-vistara.vercel.app/splash.png",
     "splashBackgroundColor": "#000000",
-    "heroImageUrl": "https://dummyimage.com/1200x628/0a0b0d/ffffff.png&text=Hero",
+    "heroImageUrl": "https://b2219e5e8ec947a5b893cd0012b76be0-ox6v-kh3gzvtfs-vistara.vercel.app/image.png",
     "tagline": "Influent AI",
     "screenshotUrls": [
-      "https://dummyimage.com/1200x628/0a0b0d/ffffff.png&text=Shot1",
-      "https://dummyimage.com/1200x628/0a0b0d/ffffff.png&text=Shot2"
+      "https://b2219e5e8ec947a5b893cd0012b76be0-ox6v-kh3gzvtfs-vistara.vercel.app/screenshot.png",
+      "https://b2219e5e8ec947a5b893cd0012b76be0-ox6v-kh3gzvtfs-vistara.vercel.app/screenshot.png"
     ],
     "primaryCategory": "social",
     "tags": [
@@ -25,6 +25,6 @@
       "miniapp",
       "onchainkit"
     ],
-    "webhookUrl": "https://1410686f-414d-4a95-9984-18eb8259ad4d.deployments.vistara.dev/api/webhook"
+    "webhookUrl": "https://b2219e5e8ec947a5b893cd0012b76be0-ox6v-kh3gzvtfs-vistara.vercel.app/api/webhook"
   }
 }
