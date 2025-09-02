@@ -1,45 +1,37 @@
+/** @type {import('tailwindcss').Config} */
 module.exports = {
-  content: ['./app/**/*.{js,ts,jsx,tsx,mdx}'],
+  content: [
+    './pages/**/*.{js,ts,jsx,tsx,mdx}',
+    './components/**/*.{js,ts,jsx,tsx,mdx}',
+    './app/**/*.{js,ts,jsx,tsx,mdx}',
+  ],
   theme: {
     extend: {
       colors: {
-        bg: 'hsl(210 30% 95%)',
-        accent: 'hsl(170 70% 50%)',
-        primary: 'hsl(210 40% 35%)',
-        surface: 'hsl(210 30% 100%)',
-        text: 'hsl(210 40% 15%)',
-        muted: 'hsl(210 20% 60%)',
-        border: 'hsl(210 20% 85%)',
-      },
-      spacing: {
-        xs: '8px',
-        sm: '12px', 
-        md: '16px',
-        lg: '20px',
-        xl: '24px',
-      },
-      borderRadius: {
-        sm: '6px',
-        md: '10px', 
-        lg: '16px',
-      },
-      boxShadow: {
-        card: '0 4px 12px hsla(0, 0%, 0%, 0.08)',
-        glow: '0 0 20px hsla(170, 70%, 50%, 0.2)',
+        'brand-blue': '#0052FF',
+        'brand-purple': '#8A63FF',
+        'brand-green': '#00D395',
       },
       animation: {
-        'fade-in': 'fadeIn 200ms ease-in-out',
-        'slide-up': 'slideUp 200ms ease-in-out',
-        'pulse-slow': 'pulse 2s infinite',
+        'fade-in': 'fadeIn 0.5s ease-in-out',
+        'slide-up': 'slideUp 0.3s ease-out',
+        'pulse-soft': 'pulseSoft 2s infinite',
       },
-      gridTemplateColumns: {
-        'fluid': 'repeat(auto-fit, minmax(250px, 1fr))',
-        '8': 'repeat(8, 1fr)',
-      },
-      gap: {
-        gutter: '16px',
+      keyframes: {
+        fadeIn: {
+          '0%': { opacity: '0' },
+          '100%': { opacity: '1' },
+        },
+        slideUp: {
+          '0%': { transform: 'translateY(20px)', opacity: '0' },
+          '100%': { transform: 'translateY(0)', opacity: '1' },
+        },
+        pulseSoft: {
+          '0%, 100%': { opacity: '1' },
+          '50%': { opacity: '0.7' },
+        },
       },
     },
   },
   plugins: [],
-}
+};

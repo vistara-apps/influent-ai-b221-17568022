@@ -1,24 +1,39 @@
-'use client'
+'use client';
 
-import { type ReactNode } from 'react'
-import { base } from 'wagmi/chains'
-import { MiniKitProvider } from '@coinbase/onchainkit/minikit'
+import { OnchainKitProvider } from '@coinbase/onchainkit';
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
+import { WagmiProvider } from 'wagmi';
+import { base } from 'viem/chains';
+import { createConfig, http } from 'viem';
+import { type ReactNode, useState } from 'react';
+
+const config = createConfig({
+  chains: [base],
+  transports: {
+    [base.id]: http(),
+  },
+});
 
 export function Providers(props: { children: ReactNode }) {
+  const [queryClient] = useState(() => new QueryClient());
+
   return (
-    <MiniKitProvider
-      apiKey={process.env.NEXT_PUBLIC_ONCHAINKIT_API_KEY}
-      chain={base}
-      config={{
-        appearance: {
-          mode: 'auto',
-          theme: 'influent-ai',
-          name: 'Influent AI',
-          logo: '/logo.png',
-        },
-      }}
-    >
-      {props.children}
-    </MiniKitProvider>
-  )
+    <WagmiProvider config={config}>
+      <QueryClientProvider client={queryClient}>
+        <OnchainKitProvider
+          apiKey={process.env.NEXT_PUBLIC_ONCHAINKIT_API_KEY}
+          chain={base}
+          config={{
+            appearance: {
+              mode: 'dark',
+              theme: 'default',
+              name: 'InfluencerAI',
+            },
+          }}
+        >
+          {props.children}
+        </OnchainKitProvider>
+      </QueryClientProvider>
+    </WagmiProvider>
+  );
 }

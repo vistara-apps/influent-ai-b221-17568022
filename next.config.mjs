@@ -1,10 +1,8 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  reactStrictMode: true,
-  swcMinify: true,
   images: {
-    domains: ['localhost'],
+    domains: ['images.unsplash.com', 'api.dicebear.com'],
   },
-}
+};
 
-export default nextConfig
+export default nextConfig;
